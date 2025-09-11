@@ -7,7 +7,6 @@ import javax.swing.JTextArea
 import javax.swing.SwingUtilities
 import kotlin.system.measureTimeMillis
 
-// Carregamos as configurações do .env apenas uma vez
 val dotenv = dotenv()
 fun verifica_api_key(): String? {
     val apiKey = dotenv["API_KEY"]
