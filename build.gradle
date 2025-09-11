@@ -1,0 +1,33 @@
+// Usa a sintaxe Kotlin para configurar o Gradle
+
+// 1. Aplica os plugins necessários
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '1.9.23'
+    id 'application'
+}
+
+// 2. A configuração de cada plugin é feita FORA do bloco 'plugins'.
+application {
+    mainClass = 'ApiBenchKt' // Ou o nome correto da sua classe principal
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'io.github.cdimascio:dotenv-kotlin:6.5.1'
+    implementation 'com.github.kittinunf.fuel:fuel:2.3.1'
+}
+
+
+// 4. Configura o projeto para usar Java 21 (JBR 21)
+kotlin {
+    jvmToolchain(21)
+}
+
+// 5. Define a classe principal para o plugin 'application'
+application {
+    // Se ApiBench.kt não tiver um 'package', a classe principal será 'ApiBenchKt'
+    mainClass.set("ApiBenchKt")
+}
